@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30-Day Arm Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16181c;
+    --paper:#f2f1ec;
+    --card:#ffffff;
+    --line:#d9d7ce;
+    --muted:#6c6a62;
+    --light:#2f6be0;
+    --avg:#e8961a;
+    --heavy:#df3524;
+    --recover:#4b8a6f;
+    --done:#3f8a6b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;line-height:1.5;
+    -webkit-font-smoothing:antialiased;padding:0 0 64px;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px}
+
+  header{padding:32px 0 8px}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  h1{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(44px,13vw,76px);line-height:.92;letter-spacing:-.01em;text-transform:uppercase}
+  h1 .num{color:var(--heavy)}
+  .dates{margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted)}
+
+  .progress{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .progress-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+  .progress-top .big{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:30px;text-transform:uppercase;line-height:1}
+  .progress-top .pct{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--done);font-weight:600}
+  .track{height:10px;background:#e7e5dd;border-radius:99px;overflow:hidden}
+  .fill{height:100%;background:var(--done);border-radius:99px;width:0;transition:width .4s ease}
+  .today-line{margin-top:12px;font-size:13.5px;color:var(--muted)}
+  .today-line b{color:var(--ink)}
+
+  .key{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+  .key-chip{flex:1;min-width:120px;border:1px solid var(--line);border-radius:11px;background:var(--card);padding:10px 12px;position:relative;overflow:hidden}
+  .key-chip::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
+  .key-chip.l::before{background:var(--light)}
+  .key-chip.a::before{background:var(--avg)}
+  .key-chip.h::before{background:var(--heavy)}
+  .key-chip .w{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600}
+  .key-chip .t{font-family:'Barlow Condensed',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--muted)}
+
+  .sec-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:24px;text-transform:uppercase;letter-spacing:.02em;margin:34px 0 14px}
+
+  .day-card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+  .day-card.today{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+  .day-header{width:100%;border:none;background:none;text-align:left;cursor:pointer;
+    display:flex;align-items:center;gap:12px;padding:14px 16px;font-family:inherit}
+  .daynum{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);width:34px;flex-shrink:0}
+  .daynum b{display:block;font-size:19px;color:var(--ink);font-weight:600}
+  .day-mid{flex:1;min-width:0}
+  .day-when{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--muted)}
+  .day-type{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
+  .type-heavy{color:var(--heavy)}
+  .type-pump{color:var(--avg)}
+  .type-recover{color:var(--recover)}
+  .day-stat{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted);flex-shrink:0;display:flex;align-items:center;gap:8px}
+  .badge-today{background:var(--ink);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em;padding:3px 6px;border-radius:5px;text-transform:uppercase}
+  .chev{transition:transform .2s ease;color:var(--muted);font-size:12px}
+  .day-card.open .chev{transform:rotate(180deg)}
+  .day-card.complete .day-header{background:#f0f6f2}
+  .day-card.complete .daynum b{color:var(--done)}
+
+  .day-body{display:none;border-top:1px solid var(--line);padding:6px 16px 14px}
+  .day-card.open .day-body{display:block}
+
+  .ex-row{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid #eeece5;cursor:pointer;user-select:none}
+  .ex-row:last-of-type{border-bottom:none}
+  .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);flex-shrink:0;position:relative;transition:.15s}
+  .ex-row.checked .box{background:var(--done);border-color:var(--done)}
+  .box svg{position:absolute;inset:0;width:100%;height:100%;stroke:#fff;stroke-width:3;fill:none;opacity:0;transition:.15s}
+  .ex-row.checked .box svg{opacity:1}
+  .ex-info{flex:1;min-width:0}
+  .ex-name{font-weight:600;font-size:15px}
+  .ex-row.checked .ex-name{color:var(--muted);text-decoration:line-through}
+  .ex-sets{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);margin-top:1px}
+  .load{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:11px;padding:4px 8px;border-radius:99px;color:#fff;white-space:nowrap;flex-shrink:0}
+  .load.l{background:var(--light)}
+  .load.a{background:var(--avg)}
+  .load.h{background:var(--heavy)}
+  .load.bw{background:var(--ink)}
+  .mark-all{margin-top:12px;width:100%;border:1px dashed var(--line);background:none;color:var(--muted);
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;padding:10px;border-radius:9px;cursor:pointer}
+  .mark-all:hover{border-color:var(--done);color:var(--done)}
+
+  details.guide{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  details.guide>summary{list-style:none;cursor:pointer;padding:16px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.02em;display:flex;justify-content:space-between;align-items:center}
+  details.guide>summary::-webkit-details-marker{display:none}
+  details.guide>summary .plus{font-family:'IBM Plex Mono',monospace;font-size:20px;color:var(--muted);font-weight:500}
+  details.guide[open]>summary .plus{transform:rotate(45deg)}
+  .guide-body{padding:0 16px 16px}
+  .move{border-left:4px solid var(--ink);padding:10px 0 10px 14px;margin-bottom:12px}
+  .move.curl{border-left-color:var(--heavy)}
+  .move h4{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase}
+  .move h4 .grip{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);text-transform:none;font-weight:500;margin-left:6px}
+  .move p{font-size:13.5px;margin-top:5px;color:#33322e}
+  .group-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  .reset{margin-top:12px;background:none;border:1px solid var(--line);color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:11.5px;padding:8px 14px;border-radius:8px;cursor:pointer}
+  .reset:hover{border-color:var(--heavy);color:var(--heavy)}
+
+  @media (max-width:420px){.key-chip{min-width:100px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Jul 17 – Aug 15, 2026 · 15–20 min/day</div>
+    <h1><span class="num">30</span>-Day<br>Arm Challenge</h1>
+    <div class="dates">Tap any exercise to check it off. Your progress saves in this browser.</div>
+  </header>
+
+  <div class="progress">
+    <div class="progress-top">
+      <div class="big" id="dayCount">0 of 30 days</div>
+      <div class="pct" id="pct">0%</div>
+    </div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="today-line" id="todayLine"></div>
+  </div>
+
+  <div class="key">
+    <div class="key-chip l"><div class="w">10 lb</div><div class="t">Light</div></div>
+    <div class="key-chip a"><div class="w">20 lb</div><div class="t">Average</div></div>
+    <div class="key-chip h"><div class="w">30 lb</div><div class="t">Heavy</div></div>
+  </div>
+
+  <h2 class="sec-title">Your 30 days</h2>
+  <div id="days"></div>
+
+  <details class="guide">
+    <summary>Exercise guide <span class="plus">+</span></summary>
+    <div class="guide-body">
+      <div class="move curl"><h4>Dumbbell Curls <span class="grip">palms up</span></h4><p>The standard biceps curl and main mass builder. Palms up the whole rep, upper arms pinned to your sides, curl from a full stretch to your shoulders, lower slowly. No swinging. On heavy days use 30; drop to 20 if you can't get 8 clean reps.</p></div>
+      <div class="move curl"><h4>Hammer Curls <span class="grip">palms facing in</span></h4><p>Same motion, palms facing each other like holding a hammer. Works the brachialis and forearm, adding thickness. Start at 20, bump to 30 if 10 reps feels easy with 2 in reserve.</p></div>
+      <div class="move curl"><h4>Alternating Curls <span class="grip">palms up, one arm</span></h4><p>Palms-up curl one arm at a time. Resting each side in turn keeps form clean deep into high-rep sets. 20 lb; drop to 10 if you stall before 15.</p></div>
+      <div class="move curl"><h4>Concentration Curls <span class="grip">seated, braced</span></h4><p>Seated, elbow braced against your inner thigh, strict path, hard squeeze at the top. No momentum, so it feels heavy fast. Keep it at 10.</p></div>
+      <div class="group-label">Triceps moves</div>
+      <div class="move"><h4>Overhead Triceps Extensions</h4><p>Dumbbell overhead, lower behind your head by bending the elbows, extend back up. Elbows point forward, not flared. 30 lb held two-handed, or 20 per hand.</p></div>
+      <div class="move"><h4>Chair Dips</h4><p>Hands on a sturdy chair edge behind you, legs out front, lower and press back up. Shoulders down, not shrugged. Feet further out is harder.</p></div>
+      <div class="move"><h4>Triceps Kickbacks</h4><p>Hinge at the hips, upper arm locked parallel to the floor, extend the forearm straight back and squeeze. Heavy at lockout, so stay light at 10.</p></div>
+    </div>
+  </details>
+
+  <footer>
+    Loads assume 10 / 20 / 30 lb dumbbell pairs and are starting points. Keep every set 1–2 reps shy of failure. Aim for 120–150 g protein a day and log your weights so you can beat last week.
+    <br><button class="reset" id="resetBtn">Reset all progress</button>
+  </footer>
+
+</div>
+
+<script>
+  var START = new Date(2026, 6, 17); // Jul 17, 2026
+  var STORE_KEY = 'arm-challenge-v1';
+  var heavyDays = [1,3,5,9,11,13,15,17,19,23,25,27,29];
+  var recoverDays = [7,14,21,28];
+
+  var templates = {
+    heavy: [
+      {n:'Dumbbell Curls', s:'4 × 8–10', load:'30 lb', tier:'h'},
+      {n:'Hammer Curls', s:'3 × 10', load:'20 lb', tier:'a'},
+      {n:'Overhead Triceps Extensions', s:'4 × 8–10', load:'30 lb', tier:'h'},
+      {n:'Push-ups', s:'2 sets to near failure', load:'Body', tier:'bw'}
+    ],
+    pump: [
+      {n:'Alternating Curls', s:'3 × 15', load:'20 lb', tier:'a'},
+      {n:'Concentration Curls', s:'3 × 12', load:'10 lb', tier:'l'},
+      {n:'Chair Dips', s:'3 × 15', load:'Body', tier:'bw'},
+      {n:'Triceps Kickbacks', s:'3 × 15', load:'10 lb', tier:'l'}
+    ],
+    recover: [
+      {n:'Easy Curls', s:'2 easy sets', load:'10 lb', tier:'l'},
+      {n:'Easy Triceps', s:'2 easy sets', load:'10 lb', tier:'l'},
+      {n:'Stretch', s:'10 minutes', load:'—', tier:'bw'}
+    ]
+  };
+
+  var DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var CHECK = '<svg viewBox="0 0 24 24"><polyline points="5 12 10 17 19 7"/></svg>';
+
+  var done = {};
+  var todayIndex = -1;
+
+  function typeOf(d){
+    if (heavyDays.indexOf(d) > -1) return 'heavy';
+    if (recoverDays.indexOf(d) > -1) return 'recover';
+    return 'pump';
+  }
+  function dateFor(d){
+    var dt = new Date(START.getTime());
+    dt.setDate(dt.getDate() + (d - 1));
+    return dt;
+  }
+  function sameDay(a, b){
+    return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+  }
+
+  function loadProgress(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) done = JSON.parse(raw);
+    } catch(e) { done = {}; }
+  }
+  function saveProgress(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(done)); } catch(e) {}
+  }
+
+  function dayComplete(d){
+    var t = typeOf(d), ex = templates[t];
+    for (var i=0;i<ex.length;i++){ if(!done['d'+d+'e'+i]) return false; }
+    return true;
+  }
+  function dayCountDone(d){
+    var t = typeOf(d), ex = templates[t], c = 0;
+    for (var i=0;i<ex.length;i++){ if(done['d'+d+'e'+i]) c++; }
+    return c;
+  }
+
+  function updateSummary(){
+    var complete = 0;
+    for (var d=1; d<=30; d++){ if(dayComplete(d)) complete++; }
+    var pct = Math.round(complete/30*100);
+    document.getElementById('dayCount').textContent = complete + ' of 30 days';
+    document.getElementById('pct').textContent = pct + '%';
+    document.getElementById('fill').style.width = pct + '%';
+
+    var line = document.getElementById('todayLine');
+    if (todayIndex >= 1 && todayIndex <= 30){
+      var t = typeOf(todayIndex);
+      var label = t==='heavy'?'a Heavy day':(t==='recover'?'a Recovery day':'a Pump day');
+      line.innerHTML = 'Today is <b>Day ' + todayIndex + '</b>, ' + label + '.';
+    } else if (todayIndex > 30){
+      line.innerHTML = '<b>Challenge complete.</b> Nicely done.';
+    } else {
+      line.innerHTML = 'Starts <b>Friday, Jul 17</b>.';
+    }
+  }
+
+  function refreshDayCard(card, d){
+    var stat = card.querySelector('.day-stat .count');
+    var total = templates[typeOf(d)].length;
+    var c = dayCountDone(d);
+    if (dayComplete(d)){ card.classList.add('complete'); stat.textContent = 'Done'; }
+    else { card.classList.remove('complete'); stat.textContent = c + '/' + total; }
+  }
+
+  function buildDays(){
+    var container = document.getElementById('days');
+    var today = new Date();
+    for (var d=1; d<=30; d++){
+      if (sameDay(dateFor(d), today)) todayIndex = d;
+    }
+    if (todayIndex === -1 && today > dateFor(30)) todayIndex = 31;
+
+    for (var d=1; d<=30; d++){
+      var t = typeOf(d);
+      var ex = templates[t];
+      var dt = dateFor(d);
+      var when = DOW[dt.getDay()] + ' · ' + MON[dt.getMonth()] + ' ' + dt.getDate();
+      var typeLabel = t==='heavy'?'Heavy Day':(t==='recover'?'Recovery Day':'Pump Day');
+      var isToday = (d === todayIndex);
+
+      var card = document.createElement('div');
+      card.className = 'day-card' + (isToday ? ' today open' : '');
+      card.setAttribute('data-day', d);
+
+      var rows = '';
+      for (var i=0;i<ex.length;i++){
+        var e = ex[i];
+        var checked = done['d'+d+'e'+i] ? ' checked' : '';
+        rows += '<div class="ex-row'+checked+'" data-id="d'+d+'e'+i+'">' +
+                  '<div class="box">'+CHECK+'</div>' +
+                  '<div class="ex-info"><div class="ex-name">'+e.n+'</div><div class="ex-sets">'+e.s+'</div></div>' +
+                  '<div class="load '+e.tier+'">'+e.load+'</div>' +
+                '</div>';
+      }
+
+      card.innerHTML =
+        '<button class="day-header">' +
+          '<div class="daynum">Day<b>'+d+'</b></div>' +
+          '<div class="day-mid"><div class="day-when">'+when+'</div><div class="day-type type-'+t+'">'+typeLabel+'</div></div>' +
+          '<div class="day-stat">' + (isToday ? '<span class="badge-today">Today</span>' : '') +
+            '<span class="count"></span><span class="chev">▼</span></div>' +
+        '</button>' +
+        '<div class="day-body">' + rows +
+          '<button class="mark-all">Mark all done</button>' +
+        '</div>';
+
+      container.appendChild(card);
+      refreshDayCard(card, d);
+
+      (function(card, d){
+        card.querySelector('.day-header').addEventListener('click', function(){
+          card.classList.toggle('open');
+        });
+        var rowEls = card.querySelectorAll('.ex-row');
+        rowEls.forEach(function(row){
+          row.addEventListener('click', function(){
+            var id = row.getAttribute('data-id');
+            if (done[id]) { delete done[id]; row.classList.remove('checked'); }
+            else { done[id] = true; row.classList.add('checked'); }
+            refreshDayCard(card, d);
+            updateSummary();
+            saveProgress();
+          });
+        });
+        card.querySelector('.mark-all').addEventListener('click', function(){
+          var allDone = dayComplete(d);
+          rowEls.forEach(function(row, i){
+            var id = 'd'+d+'e'+i;
+            if (allDone){ delete done[id]; row.classList.remove('checked'); }
+            else { done[id] = true; row.classList.add('checked'); }
+          });
+          refreshDayCard(card, d);
+          updateSummary();
+          saveProgress();
+        });
+      })(card, d);
+    }
+  }
+
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    if (!confirm('Clear all your check marks? This cannot be undone.')) return;
+    done = {};
+    saveProgress();
+    document.querySelectorAll('.ex-row').forEach(function(r){ r.classList.remove('checked'); });
+    document.querySelectorAll('.day-card').forEach(function(c){
+      refreshDayCard(c, parseInt(c.getAttribute('data-day'),10));
+    });
+    updateSummary();
+  });
+
+  loadProgress();
+  buildDays();
+  updateSummary();
+  var t = document.querySelector('.day-card.today');
+  if (t) setTimeout(function(){ t.scrollIntoView({behavior:'smooth', block:'center'}); }, 400);
+</script>
+</body>
+</html>
