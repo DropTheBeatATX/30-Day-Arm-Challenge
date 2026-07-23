@@ -56,6 +56,7 @@
 
   .day-card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
   .day-card.today{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+  .day-card.rest{background:#f6f7f4}
   .day-header{width:100%;border:none;background:none;text-align:left;cursor:pointer;
     display:flex;align-items:center;gap:12px;padding:14px 16px;font-family:inherit}
   .daynum{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);width:34px;flex-shrink:0}
@@ -65,8 +66,9 @@
   .day-type{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
   .type-heavy{color:var(--heavy)}
   .type-pump{color:var(--avg)}
-  .type-recover{color:var(--recover)}
+  .type-rest{color:var(--recover)}
   .day-stat{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted);flex-shrink:0;display:flex;align-items:center;gap:8px}
+  .rest-pill{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--recover);letter-spacing:.06em;text-transform:uppercase}
   .badge-today{background:var(--ink);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em;padding:3px 6px;border-radius:5px;text-transform:uppercase}
   .chev{transition:transform .2s ease;color:var(--muted);font-size:12px}
   .day-card.open .chev{transform:rotate(180deg)}
@@ -75,6 +77,7 @@
 
   .day-body{display:none;border-top:1px solid var(--line);padding:6px 16px 14px}
   .day-card.open .day-body{display:block}
+  .rest-note{font-size:14px;color:var(--muted);padding:12px 0 4px}
 
   .ex-row{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid #eeece5;cursor:pointer;user-select:none}
   .ex-row:last-of-type{border-bottom:none}
@@ -119,14 +122,14 @@
 <div class="wrap">
 
   <header>
-    <div class="eyebrow">Jul 18 – Aug 16, 2026 · 15–20 min/day</div>
+    <div class="eyebrow">Jul 23 – Aug 21, 2026 · 15–20 min/day</div>
     <h1><span class="num">30</span>-Day<br>Arm Challenge</h1>
-    <div class="dates">Tap any exercise to check it off. Your progress saves in this browser.</div>
+    <div class="dates">Weekdays on, weekends off. Tap any exercise to check it off. Progress saves in this browser.</div>
   </header>
 
   <div class="progress">
     <div class="progress-top">
-      <div class="big" id="dayCount">0 of 30 days</div>
+      <div class="big" id="dayCount">0 of 0 workouts</div>
       <div class="pct" id="pct">0%</div>
     </div>
     <div class="track"><div class="fill" id="fill"></div></div>
@@ -145,10 +148,10 @@
   <details class="guide">
     <summary>Exercise guide <span class="plus">+</span></summary>
     <div class="guide-body">
-      <div class="move curl"><h4>Dumbbell Curls <span class="grip">palms up</span></h4><p>The standard biceps curl and main mass builder. Palms up the whole rep, upper arms pinned to your sides, curl from a full stretch to your shoulders, lower slowly. No swinging. On heavy days use 30; drop to 20 if you can't get 8 clean reps.</p></div>
-      <div class="move curl"><h4>Hammer Curls <span class="grip">palms facing in</span></h4><p>Same motion, palms facing each other like holding a hammer. Works the brachialis and forearm, adding thickness. Start at 20, bump to 30 if 10 reps feels easy with 2 in reserve.</p></div>
-      <div class="move curl"><h4>Alternating Curls <span class="grip">palms up, one arm</span></h4><p>Palms-up curl one arm at a time. Resting each side in turn keeps form clean deep into high-rep sets. 20 lb; drop to 10 if you stall before 15.</p></div>
-      <div class="move curl"><h4>Concentration Curls <span class="grip">seated, braced</span></h4><p>Seated, elbow braced against your inner thigh, strict path, hard squeeze at the top. No momentum, so it feels heavy fast. Keep it at 10.</p></div>
+      <div class="move curl"><h4>Dumbbell Curls <span class="grip">both arms, palms up</span></h4><p>The standard biceps curl and main mass builder. Both arms together, palms up the whole rep, upper arms pinned to your sides, curl from a full stretch to your shoulders, lower slowly. No swinging. Reps count the shared movement. Use 30; drop to 20 if you can't get 8 clean.</p></div>
+      <div class="move curl"><h4>Hammer Curls <span class="grip">both arms, palms in</span></h4><p>Both arms together, palms facing each other like holding a hammer. Works the brachialis and forearm, adding thickness. Start at 20, bump to 30 if 10 reps feels easy with 2 in reserve.</p></div>
+      <div class="move curl"><h4>Alternating Curls <span class="grip">each arm, palms up</span></h4><p>Palms-up curl one arm at a time, trading off. The rep count is per arm, so 15 means 15 each side. 20 lb; drop to 10 if you stall before 15.</p></div>
+      <div class="move curl"><h4>Concentration Curls <span class="grip">each arm, seated</span></h4><p>Seated, elbow braced against your inner thigh, strict path, hard squeeze at the top. Per arm, so 12 on one side then 12 on the other. No momentum, so it feels heavy fast. Keep it at 10.</p></div>
       <div class="group-label">Triceps moves</div>
       <div class="move"><h4>Overhead Triceps Extensions</h4><p>Dumbbell overhead, lower behind your head by bending the elbows, extend back up. Elbows point forward, not flared. 30 lb held two-handed, or 20 per hand.</p></div>
       <div class="move"><h4>Chair Dips</h4><p>Hands on a sturdy chair edge behind you, legs out front, lower and press back up. Shoulders down, not shrugged. Feet further out is harder.</p></div>
@@ -164,28 +167,21 @@
 </div>
 
 <script>
-  var START = new Date(2026, 6, 18); // Jul 18, 2026
-  var STORE_KEY = 'arm-challenge-v1';
-  var heavyDays = [1,3,5,9,11,13,15,17,19,23,25,27,29];
-  var recoverDays = [7,14,21,28];
+  var START = new Date(2026, 6, 23); // Thu Jul 23, 2026
+  var STORE_KEY = 'arm-challenge-v2';
 
   var templates = {
     heavy: [
-      {n:'Dumbbell Curls', s:'4 × 8–10', load:'30 lb', tier:'h'},
-      {n:'Hammer Curls', s:'3 × 10', load:'20 lb', tier:'a'},
+      {n:'Dumbbell Curls', s:'4 × 8–10 (both arms)', load:'30 lb', tier:'h'},
+      {n:'Hammer Curls', s:'3 × 10 (both arms)', load:'20 lb', tier:'a'},
       {n:'Overhead Triceps Extensions', s:'4 × 8–10', load:'30 lb', tier:'h'},
       {n:'Push-ups', s:'2 sets to near failure', load:'Body', tier:'bw'}
     ],
     pump: [
-      {n:'Alternating Curls', s:'3 × 15', load:'20 lb', tier:'a'},
-      {n:'Concentration Curls', s:'3 × 12', load:'10 lb', tier:'l'},
+      {n:'Alternating Curls', s:'3 × 15 each arm', load:'20 lb', tier:'a'},
+      {n:'Concentration Curls', s:'3 × 12 each arm', load:'10 lb', tier:'l'},
       {n:'Chair Dips', s:'3 × 15', load:'Body', tier:'bw'},
       {n:'Triceps Kickbacks', s:'3 × 15', load:'10 lb', tier:'l'}
-    ],
-    recover: [
-      {n:'Easy Curls', s:'2 easy sets', load:'10 lb', tier:'l'},
-      {n:'Easy Triceps', s:'2 easy sets', load:'10 lb', tier:'l'},
-      {n:'Stretch', s:'10 minutes', load:'—', tier:'bw'}
     ]
   };
 
@@ -196,11 +192,6 @@
   var done = {};
   var todayIndex = -1;
 
-  function typeOf(d){
-    if (heavyDays.indexOf(d) > -1) return 'heavy';
-    if (recoverDays.indexOf(d) > -1) return 'recover';
-    return 'pump';
-  }
   function dateFor(d){
     var dt = new Date(START.getTime());
     dt.setDate(dt.getDate() + (d - 1));
@@ -209,51 +200,78 @@
   function sameDay(a, b){
     return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
   }
+  // type for a given day number: weekends rest, weekdays alternate heavy/pump continuously
+  function typeOf(d){
+    var wd = dateFor(d).getDay();
+    if (wd === 0 || wd === 6) return 'rest';
+    var count = 0;
+    for (var k = 1; k <= d; k++){
+      var w = dateFor(k).getDay();
+      if (w !== 0 && w !== 6) count++;
+    }
+    return (count % 2 === 1) ? 'heavy' : 'pump';
+  }
+  function exFor(d){
+    var t = typeOf(d);
+    return t === 'rest' ? [] : templates[t];
+  }
 
-  function loadProgress(){
-    try {
-      var raw = localStorage.getItem(STORE_KEY);
-      if (raw) done = JSON.parse(raw);
-    } catch(e) { done = {}; }
-  }
-  function saveProgress(){
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(done)); } catch(e) {}
-  }
+  var totalWorkouts = 0;
+  for (var i = 1; i <= 30; i++){ if (typeOf(i) !== 'rest') totalWorkouts++; }
 
   function dayComplete(d){
-    var t = typeOf(d), ex = templates[t];
+    if (typeOf(d) === 'rest') return false;
+    var ex = exFor(d);
     for (var i=0;i<ex.length;i++){ if(!done['d'+d+'e'+i]) return false; }
     return true;
   }
   function dayCountDone(d){
-    var t = typeOf(d), ex = templates[t], c = 0;
+    var ex = exFor(d), c = 0;
     for (var i=0;i<ex.length;i++){ if(done['d'+d+'e'+i]) c++; }
     return c;
+  }
+
+  function nextWorkout(from){
+    for (var k = from + 1; k <= 30; k++){
+      if (typeOf(k) !== 'rest') return k;
+    }
+    return -1;
   }
 
   function updateSummary(){
     var complete = 0;
     for (var d=1; d<=30; d++){ if(dayComplete(d)) complete++; }
-    var pct = Math.round(complete/30*100);
-    document.getElementById('dayCount').textContent = complete + ' of 30 days';
+    var pct = totalWorkouts ? Math.round(complete/totalWorkouts*100) : 0;
+    document.getElementById('dayCount').textContent = complete + ' of ' + totalWorkouts + ' workouts';
     document.getElementById('pct').textContent = pct + '%';
     document.getElementById('fill').style.width = pct + '%';
 
     var line = document.getElementById('todayLine');
     if (todayIndex >= 1 && todayIndex <= 30){
       var t = typeOf(todayIndex);
-      var label = t==='heavy'?'a Heavy day':(t==='recover'?'a Recovery day':'a Pump day');
-      line.innerHTML = 'Today is <b>Day ' + todayIndex + '</b>, ' + label + '.';
+      if (t === 'rest'){
+        var nw = nextWorkout(todayIndex);
+        var msg = 'Today is <b>Day ' + todayIndex + '</b>, a rest day.';
+        if (nw > -1){
+          var nd = dateFor(nw);
+          var nlab = typeOf(nw) === 'heavy' ? 'Heavy' : 'Pump';
+          msg += ' Next up: ' + nlab + ' on ' + DOW[nd.getDay()] + ', ' + MON[nd.getMonth()] + ' ' + nd.getDate() + '.';
+        }
+        line.innerHTML = msg;
+      } else {
+        line.innerHTML = 'Today is <b>Day ' + todayIndex + '</b>, a ' + (t==='heavy'?'Heavy':'Pump') + ' day.';
+      }
     } else if (todayIndex > 30){
       line.innerHTML = '<b>Challenge complete.</b> Nicely done.';
     } else {
-      line.innerHTML = 'Starts <b>Saturday, Jul 18</b>.';
+      line.innerHTML = 'Starts <b>Thursday, Jul 23</b>.';
     }
   }
 
   function refreshDayCard(card, d){
+    if (typeOf(d) === 'rest') return;
     var stat = card.querySelector('.day-stat .count');
-    var total = templates[typeOf(d)].length;
+    var total = exFor(d).length;
     var c = dayCountDone(d);
     if (dayComplete(d)){ card.classList.add('complete'); stat.textContent = 'Done'; }
     else { card.classList.remove('complete'); stat.textContent = c + '/' + total; }
@@ -269,45 +287,51 @@
 
     for (var d=1; d<=30; d++){
       var t = typeOf(d);
-      var ex = templates[t];
       var dt = dateFor(d);
       var when = DOW[dt.getDay()] + ' · ' + MON[dt.getMonth()] + ' ' + dt.getDate();
-      var typeLabel = t==='heavy'?'Heavy Day':(t==='recover'?'Recovery Day':'Pump Day');
+      var typeLabel = t==='heavy'?'Heavy Day':(t==='rest'?'Rest Day':'Pump Day');
       var isToday = (d === todayIndex);
 
       var card = document.createElement('div');
-      card.className = 'day-card' + (isToday ? ' today open' : '');
+      card.className = 'day-card' + (t==='rest'?' rest':'') + (isToday ? ' today open' : '');
       card.setAttribute('data-day', d);
 
-      var rows = '';
-      for (var i=0;i<ex.length;i++){
-        var e = ex[i];
-        var checked = done['d'+d+'e'+i] ? ' checked' : '';
-        rows += '<div class="ex-row'+checked+'" data-id="d'+d+'e'+i+'">' +
-                  '<div class="box">'+CHECK+'</div>' +
-                  '<div class="ex-info"><div class="ex-name">'+e.n+'</div><div class="ex-sets">'+e.s+'</div></div>' +
-                  '<div class="load '+e.tier+'">'+e.load+'</div>' +
-                '</div>';
+      var bodyInner, statInner;
+      if (t === 'rest'){
+        bodyInner = '<div class="rest-note">Day off. Let your arms recover. A light stretch or a walk is fine, but no lifting today.</div>';
+        statInner = (isToday ? '<span class="badge-today">Today</span>' : '') + '<span class="rest-pill">Rest</span><span class="chev">▼</span>';
+      } else {
+        var ex = templates[t];
+        var rows = '';
+        for (var i=0;i<ex.length;i++){
+          var e = ex[i];
+          var checked = done['d'+d+'e'+i] ? ' checked' : '';
+          rows += '<div class="ex-row'+checked+'" data-id="d'+d+'e'+i+'">' +
+                    '<div class="box">'+CHECK+'</div>' +
+                    '<div class="ex-info"><div class="ex-name">'+e.n+'</div><div class="ex-sets">'+e.s+'</div></div>' +
+                    '<div class="load '+e.tier+'">'+e.load+'</div>' +
+                  '</div>';
+        }
+        bodyInner = rows + '<button class="mark-all">Mark all done</button>';
+        statInner = (isToday ? '<span class="badge-today">Today</span>' : '') + '<span class="count"></span><span class="chev">▼</span>';
       }
 
       card.innerHTML =
         '<button class="day-header">' +
           '<div class="daynum">Day<b>'+d+'</b></div>' +
           '<div class="day-mid"><div class="day-when">'+when+'</div><div class="day-type type-'+t+'">'+typeLabel+'</div></div>' +
-          '<div class="day-stat">' + (isToday ? '<span class="badge-today">Today</span>' : '') +
-            '<span class="count"></span><span class="chev">▼</span></div>' +
+          '<div class="day-stat">' + statInner + '</div>' +
         '</button>' +
-        '<div class="day-body">' + rows +
-          '<button class="mark-all">Mark all done</button>' +
-        '</div>';
+        '<div class="day-body">' + bodyInner + '</div>';
 
       container.appendChild(card);
       refreshDayCard(card, d);
 
-      (function(card, d){
+      (function(card, d, t){
         card.querySelector('.day-header').addEventListener('click', function(){
           card.classList.toggle('open');
         });
+        if (t === 'rest') return;
         var rowEls = card.querySelectorAll('.ex-row');
         rowEls.forEach(function(row){
           row.addEventListener('click', function(){
@@ -330,8 +354,16 @@
           updateSummary();
           saveProgress();
         });
-      })(card, d);
+      })(card, d, t);
     }
+  }
+
+  function loadProgress(){
+    try { var raw = localStorage.getItem(STORE_KEY); if (raw) done = JSON.parse(raw); }
+    catch(e) { done = {}; }
+  }
+  function saveProgress(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(done)); } catch(e) {}
   }
 
   document.getElementById('resetBtn').addEventListener('click', function(){
@@ -348,8 +380,8 @@
   loadProgress();
   buildDays();
   updateSummary();
-  var t = document.querySelector('.day-card.today');
-  if (t) setTimeout(function(){ t.scrollIntoView({behavior:'smooth', block:'center'}); }, 400);
+  var tEl = document.querySelector('.day-card.today');
+  if (tEl) setTimeout(function(){ tEl.scrollIntoView({behavior:'smooth', block:'center'}); }, 400);
 </script>
 </body>
 </html>
